@@ -1,0 +1,17 @@
+Whiterain HRA - Phase 2 (forms) + Trackers + email Drop Box - upload steps
+==========================================================================
+
+1. Open https://github.com/Ktan-work/masterock-hr-mobile/upload/main/web
+2. From HR Automation App\web drag in the whole "whiterain" folder
+   (it now contains: index.html, wr-forms.js, the logo files and a "forms" folder).
+3. Commit changes, wait 1-2 minutes, open https://ktan-work.github.io/masterock-hr-mobile/web/whiterain/ and press Ctrl+F5.
+
+New:
+  FORMS     Certificate of Employment, Confirmation Letter, Promotion Letter (Word),
+            Notice of Personnel Action, Performance Appraisal, Team Building Form (Excel), ERD (PDF)
+  TRACKERS  Resignation Tracker (search + month filter) - data is in the Whiterain HR Database, tab "Resignation Tracker"
+  DROP BOX  Drop an email (.eml / .txt / Outlook .msg) or click "Paste an email":
+            resignation emails are recognised -> pop-up "This will update: Master Database and Resignation Tracker"
+            -> Yes to proceed, No to tick other files.
+            Gmail: open the email -> ⋮ (More) -> Download message -> drop the .eml file.
+Still to come: CTBC Bank Form, PRF's / CA & ATD.

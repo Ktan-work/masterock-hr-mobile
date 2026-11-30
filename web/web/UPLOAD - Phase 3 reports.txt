@@ -1,0 +1,16 @@
+Central HRA web app - Phase 3 (Reports) upload steps
+====================================================
+
+1. Open https://github.com/Ktan-work/masterock-hr-mobile/upload/main/web
+   (note the /web at the end - the app lives in the web folder)
+2. From this folder (HR Automation App\web), drag in:
+     - index.html
+     - hra.html
+     - the whole "hra-assets" folder (3 new files inside: hra-reports.js, cpcec_template.xlsx, hr-dashboard-template.html)
+3. Click "Commit changes", wait 1-2 minutes.
+4. Open https://ktan-work.github.io/masterock-hr-mobile/web/ and press Ctrl+F5.
+
+New under REPORTS:
+  - CPCEC Report: view / search / filter, "Sync with Employee Database" (shows the changes first, then saves),
+    "Generate CPCEC Report (Excel)" - same file as the desktop app.
+  - HR Dashboard: edit + save the Manila / attendance / contribution numbers, "Generate dashboard" -> Open or Download.
