@@ -379,17 +379,23 @@ function findRows(q) {
 const byId = id => rows.find(r => norm(r[ID]) === norm(id));
 
 /* photos in the shared Drive folder */
-async function photoIndexLoad() {
-  if (photoIndex) return photoIndex; photoIndex = {}; let pt = '';
-  do { const r = await (await api(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(`'${PHOTOS_FOLDER}' in parents and trashed=false`)}&fields=nextPageToken,files(id,name)&pageSize=1000${pt ? '&pageToken=' + pt : ''}`)).json();
-    (r.files || []).forEach(f => photoIndex[f.name.replace(/\.[^.]+$/, '').toUpperCase()] = f.id); pt = r.nextPageToken || ''; } while (pt);
-  return photoIndex;
+let photoIndexAt = 0, photoIndexBusy = null;
+async function photoIndexLoad(fresh) {      // fresh: re-read the folder if the list is older than 20 s (one read at a time)
+  if (photoIndexBusy) return photoIndexBusy;
+  if (photoIndex && !(fresh && Date.now() - photoIndexAt > 20000)) return photoIndex;
+  photoIndexBusy = (async () => { const idx = {}; let pt = '';
+    do { const r = await (await api(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(`'${PHOTOS_FOLDER}' in parents and trashed=false`)}&fields=nextPageToken,files(id,name)&pageSize=1000${pt ? '&pageToken=' + pt : ''}`)).json();
+      (r.files || []).forEach(f => idx[f.name.replace(/\.[^.]+$/, '').toUpperCase()] = f.id); pt = r.nextPageToken || ''; } while (pt);
+    photoIndex = idx; photoIndexAt = Date.now(); return idx; })().finally(() => { photoIndexBusy = null; });
+  return photoIndexBusy;
 }
 async function photoUrl(id) {
-  if (photoCache[id] !== undefined) return photoCache[id];
-  try { const idx = await photoIndexLoad(), fid = idx[norm(id)]; if (!fid) return photoCache[id] = '';
+  if (photoCache[id]) return photoCache[id];
+  try { let idx = await photoIndexLoad(), fid = idx[norm(id)];
+    if (!fid) { idx = await photoIndexLoad(true); fid = idx[norm(id)]; }      // maybe just added - look again
+    if (!fid) return '';
     return photoCache[id] = URL.createObjectURL(await (await api(`https://www.googleapis.com/drive/v3/files/${fid}?alt=media`)).blob());
-  } catch (e) { return photoCache[id] = ''; }
+  } catch (e) { return ''; }
 }
 
 /* ======================= menu + navigation ======================= */
